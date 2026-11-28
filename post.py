@@ -1,9 +1,9 @@
 from flask import Blueprint, request, jsonify
 from routes import routes, validate_route
 
-bp = Blueprint("post", __name__)
+app = Blueprint("post", __name__)
 
-@bp.route("/api/v1/routes/create/", methods=["POST"])
+@app.route("/api/v1/routes/create/", methods=["POST"])
 def create_route():
     data, error = validate_route(request.get_json(silent=True))
     if error:
