@@ -1,9 +1,9 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, jsonify
 from routes import routes
 
-bp = Blueprint("delete", __name__)
+app = Blueprint("delete", __name__)
 
-@bp.route("/api/v1/routes/<route_number>", methods=["DELETE"])
+@app.route("/api/v1/routes/<route_number>", methods=["DELETE"])
 def delete_route(route_number):
     for index, route in enumerate(routes):
         if route["route_number"] == route_number:

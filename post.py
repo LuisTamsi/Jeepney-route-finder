@@ -1,14 +1,18 @@
 from flask import Blueprint, request, jsonify
-from routes import routes
+from routes import routes, validate_route
 
-bp = Blueprint("post", __name__)
+app = Blueprint("post", __name__)
 
-@bp.route('/api/v1/routes/create/<route_id>', methods=['POST'])
-def add_route(route_id):
-    data = request.get_json()
+@app.route("/api/v1/routes/create/", methods=["POST"])
+def create_route():
+    data, error = validate_route(request.get_json(silent=True))
+    if error:
+        return jsonify({"error": error}), 400
 
-    for route in routes:
-        if route["route_number"] == str(route_id):
+    route_id = data["route_number"]
+
+    for r in routes:
+        if str(r["route_number"]) == route_id:
             return jsonify({"error": f"Route {route_id} already exists"}), 400
 
     if not data or not all(key in data for key in ("origin", "destination", "fare")):
@@ -27,5 +31,3 @@ def add_route(route_id):
         "route": new_route
     }), 201
 
-if __name__ == '__main__':
-    bp.run(debug=True)

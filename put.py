@@ -1,9 +1,9 @@
 from flask import Blueprint, request, jsonify, abort
 from routes import routes
 
-bp = Blueprint("put", __name__)
+app = Blueprint("put", __name__)
 
-@bp.route("/routes/update/<route_number>", methods=['PUT'])
+@app.route("/routes/update/<route_number>", methods=['PUT'])
 def update_route(route_number):
     #Send a request for the JSON file
     data = request.get_json()
