@@ -8,6 +8,6 @@ def delete_route(route_number):
     for index, route in enumerate(routes):
         if route["route_number"] == route_number:
             routes.pop(index)
-            return "", 204
+            return jsonify({"message": f"Route {route_number} deleted"}), 200
 
     return jsonify({"error": "Route not found"}), 404

@@ -1,9 +1,7 @@
-
 import requests
 from datetime import datetime
-from urllib.parse import quote
 
-API_URL = "https://g87txmzr-5000.jpe1.devtunnels.ms/reservations"
+API_URL = "https://nspw0h7z-5000.asse.devtunnels.ms/reservations"
 
 
 def display_response(result):
@@ -41,7 +39,6 @@ def send_request(method, data=None, path=""):
             API_URL + path,
             json=data,
             timeout=15,
-            headers={"X-Tunnel-Skip-AntiPhishing-Page": "true"}
         )
 
         result = response.json()
@@ -63,6 +60,16 @@ def required_input(prompt):
         if value:
             return value
         print("This field is required. Please enter a value.")
+
+
+def get_reservation_id():
+    allowed_characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-"
+    while True:
+        reservation_id = required_input("Full Reservation ID (example: RES-89421): ")
+        valid_characters = all(char in allowed_characters for char in reservation_id)
+        if valid_characters and reservation_id.strip("-"):
+            return reservation_id
+        print("Use only letters, numbers, and hyphens in the reservation ID.")
 
 
 def get_details():
@@ -111,6 +118,7 @@ def main():
         print("2. Find Reservation")
         print("3. Create Reservation")
         print("4. Update Reservation")
+        print("5. Delete Reservation")
         print("0. Exit")
 
         choice = input("\nChoose an option: ").strip()
@@ -119,9 +127,9 @@ def main():
             send_request("GET")
 
         elif choice == "2":
-            reservation_id = required_input("Full Reservation ID (example: RES-89421): ")
+            reservation_id = get_reservation_id()
 
-            send_request("GET", path="/" + quote(reservation_id.strip(), safe=""))
+            send_request("GET", path=f"/{reservation_id}")
 
         elif choice == "3":
             print("\nCREATE RESERVATION")
@@ -132,10 +140,14 @@ def main():
         elif choice == "4":
             print("\nUPDATE RESERVATION")
 
-            reservation_id = required_input("Full Reservation ID (example: RES-89421): ")
+            reservation_id = get_reservation_id()
             details = get_details()
 
-            send_request("PUT", details, path="/" + quote(reservation_id.strip(), safe=""))
+            send_request("PUT", details, path=f"/{reservation_id}")
+
+        elif choice == "5":
+            reservation_id = get_reservation_id()
+            send_request("DELETE", path=f"/{reservation_id}")
 
         elif choice == "0":
             print("Goodbye!")
